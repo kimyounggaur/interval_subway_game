@@ -43,6 +43,22 @@ export function ConfirmStart({
         onCancel();
       }}
     >
+      <div className="confirm-start-art" aria-hidden="true">
+        <img
+          src="/remaster3d/transit_ticket.webp"
+          alt=""
+          width={180}
+          height={86}
+          decoding="async"
+        />
+        <img
+          src="/remaster3d/friendly_train.webp"
+          alt=""
+          width={112}
+          height={86}
+          decoding="async"
+        />
+      </div>
       <h2 id="confirm-start-title">진행 중인 운행이 있어요</h2>
       <p id="confirm-start-description">
         {description} 새 운행을 시작하면 현재 운행은 교체됩니다.

@@ -1,0 +1,173 @@
+:root {
+  --navy: #24483e;
+  --muted: #536b5d;
+}
+body {
+  background: radial-gradient(ellipse at top, #d5dfcf, #8da89a 100%);
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  box-shadow: 0 3px 15px #294d4315;
+}
+.topbar > strong {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.96rem;
+}
+.top-actions {
+  flex-shrink: 0;
+}
+.brand {
+  min-width: 0;
+}
+.brand-icon {
+  display: inline-flex;
+}
+.brand-icon svg {
+  visibility: hidden;
+}
+.brand-icon {
+  width: 42px;
+  height: 44px;
+  background: url("/remaster3d/ui_badge.webp") center / contain no-repeat;
+}
+.rulebook-trigger img {
+  object-fit: contain;
+}
+.journey-scene.station-scene {
+  margin: 0;
+}
+.game-main .journey-scene .station-scene-stage {
+  min-height: 150px;
+  height: 170px;
+}
+.ticket-head b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ticket-art {
+  object-fit: contain;
+}
+.intro-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 15px 20px;
+  border-radius: 20px;
+  border: 1px solid #caba96;
+  background: linear-gradient(140deg, #e2eadb, #f3ead2);
+}
+.intro-welcome img {
+  object-fit: contain;
+  height: 112px;
+  width: 65px;
+  filter: drop-shadow(3px 5px 3px #24382b22);
+}
+.intro-welcome p {
+  font-size: 1rem;
+  color: #385b4b;
+}
+.summary .summary-icon {
+  width: 120px;
+  height: 140px;
+  background: none;
+}
+.summary-icon img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.track-train {
+  width: 55px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.track-train img {
+  width: 55px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 1px #243e3640);
+}
+.stamp-circle {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border: 0;
+  background: none !important;
+  overflow: visible;
+  display: block;
+  box-shadow: none;
+}
+.stamp-circle img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stamp-circle span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  margin: 32px -3px 0 auto;
+  border-radius: 50%;
+  background: #fff6dc;
+  border: 2px solid var(--stamp);
+  color: var(--stamp);
+  font-size: 18px;
+}
+.stamp-0 .stamp-circle img {
+  opacity: 0.36;
+  filter: grayscale(1);
+}
+.stamp-1 .stamp-circle img {
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track-train {
+    transition: none;
+  }
+}
+
+.game-main .station-scene-status {
+  display: none;
+}
+.game-main .station-scene-controls {
+  margin: 0;
+}
+
+.footer-action .primary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.ticket-head {
+  background: #f0e5c8 url("/remaster3d/ui_ticket_panel.webp") center / 100% 100%
+    no-repeat;
+}
+.settings .page-title {
+  background: url("/remaster3d/ui_hanging_sign.webp") center / 100% 100%
+    no-repeat;
+  padding: 30px 14px 24px;
+  text-align: center;
+}
+.settings .settings-group {
+  background: #fffaf0;
+  border: 1px solid #cdbd98;
+  border-radius: 15px;
+}
+
+.dashboard-detail {
+  background-image: url("/remaster3d/ui_panel.webp");
+  background-position: center;
+  background-size: 100% 100%;
+}

@@ -12,6 +12,7 @@ import {
   type SectionId,
 } from "../game";
 import type { GameState, RoundMode } from "../store/useGame";
+import StationScene from "./StationScene";
 import "./home-dashboard.css";
 
 type Props = {
@@ -57,18 +58,25 @@ export default function HomeDashboard({
       {view === "menu" ? (
         <>
           <section className="dashboard-hero" aria-labelledby="welcome-title">
-            <p className="dashboard-kicker">오늘도 음악으로 출발</p>
-            <h1 id="welcome-title">
-              음정 지하철에
-              <br />
-              오신 것을 환영해요!
-            </h1>
-            <p>도수는 노선, 음정의 성질은 역이에요.</p>
-            <div className="dashboard-train" aria-hidden="true" />
+            <div className="dashboard-hero-copy">
+              <h1 id="welcome-title">음정 지하철</h1>
+              <p>도수는 노선으로, 음정의 성질은 역으로 배워요.</p>
+            </div>
+            <StationScene
+              variant="exterior"
+              className="dashboard-station-scene"
+            />
           </section>
           {game.session && (
             <button className="dashboard-resume" onClick={onResume}>
-              <span aria-hidden="true">▶</span>
+              <img
+                className="dashboard-resume-art"
+                src="/remaster3d/friendly_train.webp"
+                alt=""
+                width={72}
+                height={64}
+                decoding="async"
+              />
               <span>
                 <strong>하던 운행 이어하기</strong>
                 <small>
@@ -77,12 +85,10 @@ export default function HomeDashboard({
                   승차권
                 </small>
               </span>
-              <b aria-hidden="true">→</b>
             </button>
           )}
           <div className="dashboard-heading">
             <div>
-              <p className="dashboard-kicker">어디로 떠나 볼까요?</p>
               <h2>운행 선택</h2>
             </div>
           </div>
@@ -91,54 +97,89 @@ export default function HomeDashboard({
               className="dashboard-card"
               onClick={() => showLearning(false)}
             >
-              <span className="dashboard-icon" aria-hidden="true">
-                🚉
+              <span className="dashboard-art" aria-hidden="true">
+                <img
+                  src="/remaster3d/station_exterior.webp"
+                  alt=""
+                  width={168}
+                  height={112}
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <span>
                 <strong>학습 운행</strong>
                 <small>한 역씩 여행하며 음정을 배워요</small>
-                <em>구간 선택하기 →</em>
               </span>
             </button>
             <button className="dashboard-card" onClick={() => onFree()}>
-              <span className="dashboard-icon" aria-hidden="true">
-                🎹
+              <span className="dashboard-art" aria-hidden="true">
+                <img
+                  src="/remaster3d/route_map.webp"
+                  alt=""
+                  width={168}
+                  height={112}
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <span>
                 <strong>자유 운행</strong>
                 <small>원하는 음정의 악보와 소리를 탐색해요</small>
-                <em>자유롭게 살펴보기 →</em>
               </span>
             </button>
             <button
               className="dashboard-card"
               onClick={() => showLearning(true)}
             >
-              <span className="dashboard-icon" aria-hidden="true">
-                ⚡
+              <span className="dashboard-art" aria-hidden="true">
+                <img
+                  src="/remaster3d/friendly_train.webp"
+                  alt=""
+                  width={168}
+                  height={112}
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <span>
                 <strong>급행 도전</strong>
                 <small>해금한 구간에서 시간제 도전</small>
-                <em>도전 가능한 구간 보기 →</em>
               </span>
             </button>
             <button
               className="dashboard-card"
               onClick={() => setView("stamps")}
             >
-              <span className="dashboard-icon" aria-hidden="true">
-                🏅
+              <span
+                className="dashboard-art dashboard-art-medal"
+                aria-hidden="true"
+              >
+                <img
+                  src="/remaster3d/journey_medal.webp"
+                  alt=""
+                  width={168}
+                  height={112}
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <span>
                 <strong>나의 스탬프</strong>
                 <small>완성한 학습 목표 {total}개 · 구간별로 확인하기</small>
-                <em>기록 살펴보기 →</em>
               </span>
             </button>
           </div>
           <button className="dashboard-map-link" onClick={() => setView("map")}>
-            🗺 전체 노선도 보기 <span aria-hidden="true">→</span>
+            <img
+              src="/remaster3d/station_sign.webp"
+              alt=""
+              width={48}
+              height={44}
+              loading="lazy"
+              decoding="async"
+            />
+            전체 노선도 보기
           </button>
           <p className="dashboard-footnote">
             나의 속도로 한 역씩. 기록은 이 기기에 저장돼요.
@@ -147,7 +188,14 @@ export default function HomeDashboard({
       ) : (
         <>
           <button className="dashboard-back" onClick={() => setView("menu")}>
-            ← 운행 선택으로
+            <img
+              src="/remaster3d/ui_back.webp"
+              alt=""
+              width={28}
+              height={28}
+              decoding="async"
+            />
+            운행 선택으로
           </button>
           <h1 className="dashboard-page-title">
             {view === "learn"
@@ -207,6 +255,14 @@ export default function HomeDashboard({
                         )}
                       </span>
                       <span className="dashboard-selection">
+                        <img
+                          src={`/remaster3d/${status.finished ? "ui_star" : available ? "ui_badge" : "ui_lock"}.webp`}
+                          alt=""
+                          width={34}
+                          height={34}
+                          loading="lazy"
+                          decoding="async"
+                        />
                         {active ? "선택됨" : "선택"}
                       </span>
                     </button>
@@ -269,17 +325,26 @@ export default function HomeDashboard({
                 >
                   {wantExpress
                     ? `급행 출발 · ${game.settings.expressSeconds}초`
-                    : "이 구간 시작"}{" "}
-                  <span aria-hidden="true">→</span>
+                    : "이 구간 시작"}
                 </button>
               </section>
             </>
           )}
           {view === "stamps" && (
             <>
-              <p className="dashboard-help">
-                완성한 학습 목표를 구간별로 살펴보세요.
-              </p>
+              <div className="dashboard-stamp-summary">
+                <img
+                  src="/remaster3d/journey_medal.webp"
+                  alt=""
+                  width={66}
+                  height={84}
+                  decoding="async"
+                />
+                <p>
+                  <strong>{total}개의 학습 목표를 완성했어요</strong>
+                  <span>구간별 스탬프와 완성도를 확인하세요.</span>
+                </p>
+              </div>
               <div className="dashboard-section-list">
                 {SECTIONS.map((s, i) => {
                   const p = sectionProgress(game.stamps, s.id);
@@ -305,7 +370,17 @@ export default function HomeDashboard({
                           aria-label={`${s.title} 완성 ${p.complete} / ${p.total}`}
                         />
                       </span>
-                      <span className="dashboard-selection">보기 →</span>
+                      <span className="dashboard-selection">
+                        <img
+                          src={`/remaster3d/${p.finished ? "ui_star" : "ticket_stamp"}.webp`}
+                          alt=""
+                          width={34}
+                          height={34}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        보기
+                      </span>
                     </button>
                   );
                 })}
@@ -314,15 +389,32 @@ export default function HomeDashboard({
                 className="dashboard-map-link"
                 onClick={() => setView("map")}
               >
-                전체 노선도 보기 →
+                <img
+                  src="/remaster3d/station_sign.webp"
+                  alt=""
+                  width={48}
+                  height={44}
+                  loading="lazy"
+                  decoding="async"
+                />
+                전체 노선도 보기
               </button>
             </>
           )}
           {view === "map" && (
             <>
-              <p className="dashboard-help">
-                역을 누르면 자유 운행에서 음정을 듣고 살펴볼 수 있어요.
-              </p>
+              <div className="dashboard-map-intro">
+                <img
+                  src="/remaster3d/route_map.webp"
+                  alt=""
+                  width={100}
+                  height={72}
+                  decoding="async"
+                />
+                <p className="dashboard-help">
+                  역을 누르면 자유 운행에서 음정을 듣고 살펴볼 수 있어요.
+                </p>
+              </div>
               <div className="dashboard-map">
                 {COLORS.map((color, i) => (
                   <section className="dashboard-route" key={i}>
