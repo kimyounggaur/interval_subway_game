@@ -35,6 +35,7 @@ import {
 } from "../store/useGame";
 import HomeDashboard from "../components/HomeDashboard";
 import Rulebook from "../components/Rulebook";
+import StationScene from "../components/StationScene";
 import { ConfirmStart } from "../components/ConfirmStart";
 import { playPair, playMove, playEffect, stopAudio } from "../audio";
 import {
@@ -437,10 +438,15 @@ export default function Subway() {
           <>
             <button
               className="icon-button"
-              aria-label="노선도로 돌아가기"
+              aria-label="운행 선택으로 돌아가기"
               onClick={openHome}
             >
-              ←
+              <img
+                src="/remaster3d/ui_back.webp"
+                alt=""
+                width="38"
+                height="38"
+              />
             </button>
             <strong>{title}</strong>
           </>
@@ -451,7 +457,13 @@ export default function Subway() {
             aria-label="게임 룰북 열기"
             onClick={() => setRulebookOpen(true)}
           >
-            <span aria-hidden="true">📖</span> 룰북
+            <img
+              src="/remaster3d/ui_rulebook.webp"
+              alt=""
+              width="30"
+              height="24"
+            />{" "}
+            룰북
           </button>
           {screen !== "settings" && (
             <button
@@ -572,6 +584,12 @@ export default function Subway() {
                   </select>
                 </label>
               </div>
+              <StationScene
+                variant="platform"
+                stationLabel={`${station.line}도선 · ${stationName(station)}역`}
+                progress={idx / Math.max(1, list.length - 1)}
+                className="journey-scene"
+              />
               <section
                 className="card current-station"
                 style={{ background: COLORS[station.line - 1].tint }}
@@ -737,6 +755,19 @@ export default function Subway() {
                     />
                   ))}
                 </div>
+                <StationScene
+                  variant="platform"
+                  stationLabel={
+                    isResult
+                      ? `${stationName(problem.station)}역 도착`
+                      : "음정 여행 중"
+                  }
+                  progress={
+                    (session.index + (isResult ? 1 : 0)) /
+                    session.problems.length
+                  }
+                  className="journey-scene"
+                />
                 {session.express && !isResult && (
                   <div className="timer" aria-live="off">
                     {session.deadline === null
@@ -856,7 +887,16 @@ export default function Subway() {
                   <>
                     <section className="ticket">
                       <div className="ticket-head">
-                        <b>승차권</b>
+                        <b>
+                          <img
+                            className="ticket-art"
+                            src="/remaster3d/transit_ticket.webp"
+                            alt=""
+                            width="56"
+                            height="30"
+                          />
+                          승차권
+                        </b>
                         <span>{missionNames[problem.mission]}</span>
                       </div>
                       {problem.mission === "ear" ? (
@@ -1145,7 +1185,13 @@ export default function Subway() {
               <div className="footer-action single">
                 {isResult ? (
                   <button className="primary" onClick={next}>
-                    다음 문제 <span>→</span>
+                    <img
+                      src="/remaster3d/ui_play.webp"
+                      alt=""
+                      width="30"
+                      height="30"
+                    />{" "}
+                    다음 문제
                   </button>
                 ) : problem.mission === "build" && session.step === 1 ? (
                   <button
@@ -1190,7 +1236,12 @@ export default function Subway() {
             <main className="main summary">
               <div className="eyebrow">오늘의 운행을 마쳤어요</div>
               <div className="summary-icon">
-                <TrainIcon size={64} />
+                <img
+                  src="/remaster3d/journey_medal.webp"
+                  alt=""
+                  width="110"
+                  height="130"
+                />
               </div>
               <h1 className="page-title">한 역 더 가까워졌어요.</h1>
               <p className="muted">
@@ -1410,6 +1461,19 @@ export default function Subway() {
       {screen === "intro" && (
         <>
           <main className="main intro">
+            <div className="intro-welcome">
+              <img
+                src="/remaster3d/station_conductor.webp"
+                alt="손을 흔들며 안내하는 역무원"
+                width="76"
+                height="132"
+              />
+              <p>
+                역무원과 함께
+                <br />
+                <strong>첫 운행을 준비해요.</strong>
+              </p>
+            </div>
             <div className="eyebrow">처음 여행하는 분을 위한 3단계</div>
             <div className="intro-progress">
               {[0, 1, 2].map((i) => (

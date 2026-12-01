@@ -1,0 +1,123 @@
+.station-scene {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  overflow: hidden;
+  color: #26483f;
+  border: 1px solid #b9b398;
+  border-radius: 20px;
+  background: #edf0df;
+  box-shadow: 0 5px 18px #243f3020;
+}
+.station-scene-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem 0;
+}
+.station-scene-caption > span:first-child {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.station-scene-hint {
+  font-size: 0.8rem;
+  color: #526657;
+  text-align: right;
+}
+.station-scene-stage {
+  position: relative;
+  min-height: 190px;
+  height: clamp(210px, 54vw, 330px);
+  width: 100%;
+  touch-action: pan-y;
+  background: radial-gradient(
+    ellipse at 50% 64%,
+    #dbe5cb 0,
+    #f0efdc 60%,
+    #f8f0de 100%
+  );
+}
+.station-scene-stage[data-ready="true"] {
+  cursor: grab;
+}
+.station-scene-stage[data-ready="true"]:active {
+  cursor: grabbing;
+}
+.station-scene--platform .station-scene-stage {
+  height: clamp(185px, 46vw, 290px);
+}
+.station-scene-picture,
+.station-scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: opacity 180ms ease;
+}
+.station-scene-picture {
+  object-fit: contain;
+  padding: 0.7rem 1rem;
+  pointer-events: none;
+}
+.station-scene-canvas {
+  opacity: 0;
+}
+.station-scene-stage[data-ready="true"] .station-scene-canvas {
+  opacity: 1;
+}
+.station-scene-stage[data-ready="true"] .station-scene-picture {
+  opacity: 0;
+}
+.station-scene-footer {
+  position: relative;
+  z-index: 1;
+  padding: 0.6rem 0.8rem 0.75rem;
+  background: #faf7eace;
+  border-top: 1px solid #c0c1a777;
+}
+.station-scene-status {
+  margin: 0;
+  color: #506455;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.station-scene-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.station-scene-controls button {
+  min-height: 44px;
+  min-width: 78px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #b8b69a;
+  border-radius: 10px;
+  background: #fffdf3;
+  color: #315248;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.station-scene-controls button:hover {
+  background: #e4ead7;
+}
+.station-scene-controls button:focus-visible {
+  outline: 3px solid #a85d29;
+  outline-offset: 2px;
+}
+@media (max-width: 380px) {
+  .station-scene-hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .station-scene-picture,
+  .station-scene-canvas {
+    transition: none;
+  }
+}

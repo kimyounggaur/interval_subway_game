@@ -416,7 +416,12 @@ export function Track({
             className="track-train"
             style={{ left: `${((index + 0.5) / stations.length) * 100}%` }}
           >
-            <TrainIcon size={29} />
+            <img
+              src="/remaster3d/friendly_train.webp"
+              alt=""
+              width="50"
+              height="38"
+            />
           </span>
         )}
       </div>
@@ -444,6 +449,16 @@ export function StampBadge({
       aria-label={`${label}, 스탬프 ${count >= 2 ? "완성" : count === 1 ? "반쪽" : "없음"}`}
     >
       <span className="stamp-circle">
+        <img
+          src={
+            count >= 2
+              ? "/remaster3d/ticket_stamp.webp"
+              : "/remaster3d/ui_badge.webp"
+          }
+          alt=""
+          width="62"
+          height="62"
+        />
         <span>{count >= 2 ? "✓" : count === 1 ? "½" : "·"}</span>
       </span>
       <b>{label}</b>
